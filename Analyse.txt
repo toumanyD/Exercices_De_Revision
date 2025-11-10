@@ -1,0 +1,72 @@
+1. On considère la dénition d'objet suivante :
+A
+1 public class A {
+2 public int x;
+3 public A(int x){
+4 this.x=x;}
+5 public int f(){
+6 return x+3;
+7 }
+8 public A g(A a){
+9 return new A(2*x+3*a.x);
+10 }
+11 }
+(a) Quel est l'achage produit par le programme suivant :
+TestA
+1 public class TestA {
+2 public static void main(String[] args){
+3 A u=new A(1);
+4 System.out.println(u.f());
+5 A v=new A(4);
+6 System.out.println(v.f());
+7 A w=u.g(v);
+Feuille 1 Algorithmique et programmation java
+8 System.out.println(w.f());
+9 w.x=3;
+10 System.out.println(w.f());
+11 }
+12 }
+affichage produit par le programme est :
+4
+7
+17
+6
+Etat memoire après la dernière ligne est de:
+Objet	Variable d’instance x	Référence
+u	1	variable u dans main
+v	4	variable v dans main
+w	3	variable w dans main
+Pour rendre l’affichage plus agréable :
+On peut redéfinir la méthode toString() dans la classe A.
+Mais on va devoir utiliser le getteur et le setteur sinon l'exécution aura un problème à cause de private .
+
+2.(a) Quel est l'achage produit par son exécution ?
+elle sera ainsi :
+nb type B :0
+nb type B :1
+nb type B :2
+[albert]
+[boris]
+
+Etat memoire après l'exécution :
+Variable / Objet	Contenu
+nbB (statique)	2
+listeB	tableau de taille 3
+listeB[0]	objet B dont n = "albert"
+listeB[1]	objet B dont n = "boris"
+listeB[2]	null (non encore créé)
+
+on nous demande d'ajouter le nom de la classe (B.):
+voici le code:
+public class TestB {
+    public static void main(String[] args) {
+        B[] listeB = new B[3];
+        B.nbCons();                 // on précise la classe
+        listeB[0] = new B("albert");
+        B.nbCons();
+        listeB[1] = new B("boris");
+        B.nbCons();
+        for (int i = 0; i < B.nbB; i++)
+            System.out.println(listeB[i]);
+    }
+}
